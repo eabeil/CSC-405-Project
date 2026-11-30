@@ -10,6 +10,7 @@ TITLE = "What Wins in the Premier League?"
 OUTCOME_NAMES = {"H": "Home win", "D": "Draw", "A": "Away win"}
 DATA_SOURCE_URL = "https://www.football-data.co.uk/englandm.php"
 CHAMPIONS_SOURCE_URL = "https://www.premierleague.com/en/premier-league-explained"
+REPOSITORY_URL = "https://github.com/eabeil/CSC-405-Project"
 
 
 #fixture counts for both clubs. Flip the score around for the away club.
