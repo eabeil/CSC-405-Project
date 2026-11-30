@@ -1,0 +1,30 @@
+[
+  {
+    "topic": "Missing values and unusual scores",
+    "prompt": "Assess whether assigning noon to missing kickoff times and dropping the flagged high-scoring fixtures would improve this analysis. Recommend a defensible way to handle both and the completely empty record.",
+    "response": "The data shows that 3,420 fixtures lacked kickoff times but were retained without issue, suggesting imputation is unnecessary for the current analysis. Additionally, all high-scoring fixtures passed score checks and contributed validly to the results, so dropping them would reduce sample size without fixing a non-existent error. The single entirely blank record should be excluded as it contains no usable information for feature calculation or model training. Therefore, neither imputing missing kickoffs nor removing high-scoring games is defensible; the existing handling of these cases is appropriate.",
+    "decision": "Accepted",
+    "rationale": "The audit found 3,420 missing kickoff times, one entirely empty record, and 34 unusually high scores. We kept the fixtures with missing times, skipped the entirely blank record, and retained the high scores after the score and result checks. The feature notebook uses earlier calendar dates consistently."
+  },
+  {
+    "topic": "Chronological feature cutoff",
+    "prompt": "Review the five-match form rule. Explain the date cutoff, how to handle clubs with fewer than five earlier matches, and one concrete check for leakage.",
+    "response": "The feature engineering uses strictly earlier calendar dates to calculate average goals from a club's five most recent fixtures within the same season. Clubs lacking five prior matches (554 instances) are excluded from those specific feature calculations to maintain data integrity. A concrete leakage check is ensuring no future match data influences the current prediction, which is enforced by the chronological split of training, validation, and test sets. The report notes that 1,092 blank odds values were also excluded during preprocessing.",
+    "decision": "Modified",
+    "rationale": "The five-match and earlier-date rules agree with the feature notebook. The count refers to 554 excluded fixtures, with at least one club lacking five earlier games. Chronological splits govern model use. We separately checked feature leakage by tracing the two sets of five fixtures for Leicester–City and independently recomputing all 3,626 feature rows by date."
+  },
+  {
+    "topic": "Paired sign test",
+    "prompt": "How should the write-up explain p = 0.453 at alpha = 0.05 using the observed counts? Explain one limitation in plain language.",
+    "response": "The hypothesis test found no statistically significant evidence of a systematic edge because the p-value of 0.453 exceeds the 0.05 threshold, despite observing more better scoring ranks (5) than defensive ranks (2). A key limitation is that repeated clubs across seasons violate the independence assumption required for valid statistical inference. Consequently, the observed counts cannot reliably distinguish between random chance and a true predictive advantage.",
+    "decision": "Modified",
+    "rationale": "The computed sign counts were 5 scoring, 2 defense, and 4 ties, with an exact two-sided p-value of 0.453125. Recurring clubs may weaken the independence assumption. The test addresses differences in champion ranks, so the report limits its interpretation to that question."
+  },
+  {
+    "topic": "Model comparison and draw errors",
+    "prompt": "Explain which model validation selected, how to present the highest held-out score, and what the draw errors tell us. Make the distinction clear in a short paragraph.",
+    "response": "The validation process selected a balanced random forest using only attack features, despite logistic regression achieving higher accuracy on the final test set. To present the highest held-out score accurately, one must report the logistic regression's 47.0% accuracy and 0.425 macro-F1 rather than the model chosen during selection. The draw errors reveal that even the best-performing models correctly predicted only 40 of 149 draws, indicating significant difficulty in forecasting non-decided outcomes. This distinction highlights the difference between a model selected via validation metrics and the one that actually performed best on unseen data.",
+    "decision": "Rejected",
+    "rationale": "The model choice stays with validation, which selected the balanced attack-only forest. The combined logistic model’s 47.0% accuracy and 0.425 macro-F1 are reported as a held-out comparison. The 40 of 149 correctly predicted draws belong to the validation-selected forest."
+  }
+]

@@ -11,7 +11,9 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from .report_data import CHAMPIONS_SOURCE_URL, DATA_SOURCE_URL, ROOT, TITLE, load_ai_examples, load_report_data
+from .report_data import (
+    CHAMPIONS_SOURCE_URL, DATA_SOURCE_URL, REPOSITORY_URL, ROOT, TITLE, load_ai_examples, load_report_data,
+)
 
 
 # palette, page dimensions, and output details.
@@ -66,13 +68,18 @@ def table(headers, rows, widths):
     return result
 
 
-def notebook_chart(notebook, cell_id, width):
-    # the saved PNG keeps the PDF chart identical to the one in the notebook.
-    path = ROOT / "notebooks" / notebook
+def notebook_chart(notebook, chart_marker, width):
+    # Match the chart code so this also works when the editor assigns new cell IDs.
+    path = ROOT / "Notebook" / notebook
     cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
-    cell = next(cell for cell in cells if cell.get("id") == cell_id)
-    encoded = next(output["data"]["image/png"] for output in cell["outputs"]
-                   if "image/png" in output.get("data", {}))
+    cell = next((cell for cell in cells if cell["cell_type"] == "code"
+                 and chart_marker in "".join(cell["source"])), None)
+    if cell is None:
+        raise ValueError(f"Could not find the chart {chart_marker!r} in {path.name}.")
+    encoded = next((output["data"]["image/png"] for output in cell.get("outputs", [])
+                    if "image/png" in output.get("data", {})), None)
+    if encoded is None:
+        raise ValueError(f"Run and save the chart cell in {path.name} before exporting the PDF.")
     # notebook JSON can store the encoded image as one string or a list of lines.
     png = base64.b64decode(encoded if isinstance(encoded, str) else "".join(encoded))
     # scale the height with the width so the chart keeps its proportions.
@@ -97,6 +104,7 @@ def overview(data):
     return [
         paragraph("What Wins in the<br/>Premier League?", "title"),
         paragraph(f"{AUTHOR} | CSC 405 project report | Premier League seasons 2010/11 to 2020/21", "small"),
+        paragraph(link(f"Project repository at {REPOSITORY_URL.removeprefix('https://')}", REPOSITORY_URL), "small"),
         paragraph("How did champions balance goal scoring and prevention, and how well do those same measures "
                   "predict the next match? The season analysis compares clubs in their own league table. The "
                   "prediction analysis uses the information available before each fixture."),
@@ -148,7 +156,7 @@ def champion_profiles(data):
         paragraph("Each match contributes one row from each club's perspective. Grouping by club and season gives goals "
                   "scored, goals conceded, points, and one-goal wins. The standings use points, goal difference, and "
                   "goals scored. We checked the 11 winners against the official Premier League list."),
-        notebook_chart("03_champion_profiles.ipynb", "rank-scatter", 476),
+        notebook_chart("03_champion_profiles.ipynb", "Scoring and defensive ranks by club-season", 476),
         paragraph("Rank 1 is best on both axes. Orange markers show champions and numbers on those markers count "
                   "champion-seasons at the same rank pair. Equal totals share the same rank.", "small"),
         paragraph("The pattern across 11 titles", "section"),
@@ -180,7 +188,7 @@ def case_comparison(data):
         
     return [
         paragraph("Two title-winning seasons", "page"),
-        notebook_chart("03_champion_profiles.ipynb", "case-bars", WIDTH),
+        notebook_chart("03_champion_profiles.ipynb", "champion_bars = ax.bar(", WIDTH),
         paragraph("Orange bars show each champion's goals per match. Gray bars show the average across all 20 clubs "
                   "in its season. City had the larger gap from its league average in both directions.", "small"),
         Spacer(1, 6),
@@ -234,7 +242,7 @@ def match_predictions(data):
                   f"configuration on training and validation and scored the same {sizes['test']:,} test fixtures. "
                   "The most-frequent benchmark always predicted a home win. Both models achieved their highest "
                   "observed test macro-F1 with scoring and defense together.", "small"),
-        notebook_chart("05_match_outcome_models.ipynb", "confusion", 265),
+        notebook_chart("05_match_outcome_models.ipynb", "Held-out outcomes for the validation-selected model", 265),
         paragraph(f"Rows are actual results and columns are predictions for the validation-selected forest. It "
                   f"correctly identified {draw_row[1]} of {sum(draw_row)} draws. The other draws were called home "
                   f"wins ({draw_row[0]}) or away wins ({draw_row[2]}).", "small"),
@@ -271,12 +279,6 @@ def ai_and_conclusions(examples):
                 paragraph(f"<b>Qwen excerpt.</b> {excerpt(item['response'], 205, review_focus.get(item['topic']))}", "review"),
                 paragraph(f"<b>{escape(str(item['decision']))}.</b> {escape(str(item['rationale']))}", "review"),
             ])
-    else:
-
-        content.extend([
-            paragraph("AI examples pending", "section"),
-            paragraph("This draft awaits verified prompt responses and the review of each recommendation."),
-        ])
     content.extend([
         paragraph("Conclusion", "section"),
         paragraph("Champions commonly ranked highly in scoring and goal prevention. Using both measures improved "

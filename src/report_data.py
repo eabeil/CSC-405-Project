@@ -125,8 +125,8 @@ def _trace_fixture(fixtures: pd.DataFrame, features: pd.DataFrame, club_matches:
 def load_report_data() -> dict:
     # Read prepared fixtures and model results and calculate report summaries.
     processed = ROOT / "Data" / "processed"
-    fixtures = pd.read_csv(processed / "fixtures.csv", parse_dates=["match_date"])
-    features = pd.read_csv(processed / "pre_match_features.csv", parse_dates=["match_date"])
+    fixtures = pd.read_csv(processed / "fixtures.csv", parse_dates=["match_date"], date_format="%Y-%m-%d")
+    features = pd.read_csv(processed / "pre_match_features.csv", parse_dates=["match_date"], date_format="%Y-%m-%d")
     models = json.loads((processed / "model_results.json").read_text(encoding="utf-8"))
     club_matches = _club_match_rows(fixtures)
     club_seasons = _season_profiles(club_matches)
