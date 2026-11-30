@@ -1,0 +1,236 @@
+{
+  "scikit_learn_version": "1.9.1",
+  "split_sizes": {
+    "train": 2308,
+    "validation": 660,
+    "test": 658
+  },
+  "outcomes": {
+    "H": "Home win",
+    "D": "Draw",
+    "A": "Away win"
+  },
+  "selection_metric": "validation_macro_f1",
+  "selected_configuration": {
+    "model": "Random forest",
+    "feature_set": "Attack only",
+    "weighting": "Balanced",
+    "validation_macro_f1": 0.4493841576260917,
+    "validation_accuracy": 0.5060606060606061
+  },
+  "validation_results": [
+    {
+      "candidate": 8,
+      "model": "Random forest",
+      "feature_set": "Attack only",
+      "weighting": "Balanced",
+      "accuracy": 0.5060606060606061,
+      "macro_f1": 0.4493841576260917,
+      "draw_recall": 0.17567567567567569
+    },
+    {
+      "candidate": 2,
+      "model": "Logistic regression",
+      "feature_set": "Attack only",
+      "weighting": "Balanced",
+      "accuracy": 0.5181818181818182,
+      "macro_f1": 0.44572348301947534,
+      "draw_recall": 0.13513513513513514
+    },
+    {
+      "candidate": 6,
+      "model": "Logistic regression",
+      "feature_set": "Both",
+      "weighting": "Balanced",
+      "accuracy": 0.5045454545454545,
+      "macro_f1": 0.4365718492622673,
+      "draw_recall": 0.13513513513513514
+    },
+    {
+      "candidate": 12,
+      "model": "Random forest",
+      "feature_set": "Both",
+      "weighting": "Balanced",
+      "accuracy": 0.4636363636363636,
+      "macro_f1": 0.4261415037955012,
+      "draw_recall": 0.22297297297297297
+    },
+    {
+      "candidate": 10,
+      "model": "Random forest",
+      "feature_set": "Defense only",
+      "weighting": "Balanced",
+      "accuracy": 0.4303030303030303,
+      "macro_f1": 0.39618030188282044,
+      "draw_recall": 0.23648648648648649
+    },
+    {
+      "candidate": 4,
+      "model": "Logistic regression",
+      "feature_set": "Defense only",
+      "weighting": "Balanced",
+      "accuracy": 0.453030303030303,
+      "macro_f1": 0.38326507747518,
+      "draw_recall": 0.0945945945945946
+    },
+    {
+      "candidate": 5,
+      "model": "Logistic regression",
+      "feature_set": "Both",
+      "weighting": "Unweighted",
+      "accuracy": 0.5333333333333333,
+      "macro_f1": 0.37546115271610664,
+      "draw_recall": 0.0
+    },
+    {
+      "candidate": 11,
+      "model": "Random forest",
+      "feature_set": "Both",
+      "weighting": "Unweighted",
+      "accuracy": 0.5303030303030303,
+      "macro_f1": 0.36670362158167036,
+      "draw_recall": 0.0
+    },
+    {
+      "candidate": 7,
+      "model": "Random forest",
+      "feature_set": "Attack only",
+      "weighting": "Unweighted",
+      "accuracy": 0.5242424242424243,
+      "macro_f1": 0.36319572848521986,
+      "draw_recall": 0.006756756756756757
+    },
+    {
+      "candidate": 1,
+      "model": "Logistic regression",
+      "feature_set": "Attack only",
+      "weighting": "Unweighted",
+      "accuracy": 0.5242424242424243,
+      "macro_f1": 0.35577029031574486,
+      "draw_recall": 0.0
+    },
+    {
+      "candidate": 9,
+      "model": "Random forest",
+      "feature_set": "Defense only",
+      "weighting": "Unweighted",
+      "accuracy": 0.48484848484848486,
+      "macro_f1": 0.30989772819144634,
+      "draw_recall": 0.0
+    },
+    {
+      "candidate": 3,
+      "model": "Logistic regression",
+      "feature_set": "Defense only",
+      "weighting": "Unweighted",
+      "accuracy": 0.48333333333333334,
+      "macro_f1": 0.3060935273923167,
+      "draw_recall": 0.0
+    }
+  ],
+  "test_results": [
+    {
+      "model": "Random forest",
+      "feature_set": "Attack only",
+      "weighting": "Balanced",
+      "accuracy": 0.43465045592705165,
+      "macro_f1": 0.4116655747322877,
+      "draw_recall": 0.2684563758389262
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "Attack only",
+      "weighting": "Balanced",
+      "accuracy": 0.43617021276595747,
+      "macro_f1": 0.39394179431262777,
+      "draw_recall": 0.16778523489932887
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "Both",
+      "weighting": "Balanced",
+      "accuracy": 0.4696048632218845,
+      "macro_f1": 0.42459773069603407,
+      "draw_recall": 0.19463087248322147
+    },
+    {
+      "model": "Random forest",
+      "feature_set": "Both",
+      "weighting": "Balanced",
+      "accuracy": 0.4452887537993921,
+      "macro_f1": 0.42097391315263527,
+      "draw_recall": 0.28187919463087246
+    },
+    {
+      "model": "Random forest",
+      "feature_set": "Defense only",
+      "weighting": "Balanced",
+      "accuracy": 0.4088145896656535,
+      "macro_f1": 0.3795022182118956,
+      "draw_recall": 0.26174496644295303
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "Defense only",
+      "weighting": "Balanced",
+      "accuracy": 0.44376899696048633,
+      "macro_f1": 0.36682860568130476,
+      "draw_recall": 0.06711409395973154
+    },
+    {
+      "model": "Most frequent outcome",
+      "feature_set": "None",
+      "weighting": "Unweighted",
+      "accuracy": 0.42401215805471126,
+      "macro_f1": 0.19850586979722518,
+      "draw_recall": 0.0
+    }
+  ],
+  "selected_test_confusion": {
+    "labels": [
+      "H",
+      "D",
+      "A"
+    ],
+    "matrix": [
+      [
+        128,
+        68,
+        83
+      ],
+      [
+        51,
+        40,
+        58
+      ],
+      [
+        72,
+        40,
+        118
+      ]
+    ]
+  },
+  "selected_test_classification_report": [
+    {
+      "outcome": "Home win",
+      "precision": 0.5099601593625498,
+      "recall": 0.45878136200716846,
+      "f1-score": 0.4830188679245283,
+      "support": 279
+    },
+    {
+      "outcome": "Draw",
+      "precision": 0.2702702702702703,
+      "recall": 0.2684563758389262,
+      "f1-score": 0.26936026936026936,
+      "support": 149
+    },
+    {
+      "outcome": "Away win",
+      "precision": 0.4555984555984556,
+      "recall": 0.5130434782608696,
+      "f1-score": 0.48261758691206547,
+      "support": 230
+    }
+  ]
+}

@@ -4,5 +4,4 @@ __pycache__/
 .env
 .env.local
 .streamlit/secrets.toml
-Data/
 .ipynb_checkpoints/
