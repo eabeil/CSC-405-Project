@@ -8,6 +8,7 @@ from local_ai import MODEL_NAME, ask_report_question
 from report_data import (
     CHAMPIONS_SOURCE_URL,
     DATA_SOURCE_URL,
+    REPOSITORY_URL,
     ROOT,
     TITLE,
     build_ai_evidence,
@@ -54,13 +55,14 @@ def overview(data):
         "The two day-first date formats were parsed consistently. Each season had 380 "
         "unique fixtures across 20 clubs, and every outcome agreed with the recorded score."
     )
-    st.markdown(f"[Football-Data.co.uk season CSVs]({DATA_SOURCE_URL})")
+    st.markdown(f"[Football-Data.co.uk season CSVs]({DATA_SOURCE_URL}) · [GitHub repository]({REPOSITORY_URL})")
 
-    with st.expander("Trace one fixture to its five-match inputs"):
+
+    with st.expander("Leicester City and Manchester City match history"):
         trace = data["trace"]
         st.write(
             f"Leicester City hosted Manchester City on {trace['match_date']:%B %d, %Y}. "
-            f"The eventual {trace['home_goals']}–{trace['away_goals']} draw is the target."
+            f"The match ended {trace['home_goals']}–{trace['away_goals']}, so the target for this fixture was a draw."
         )
         example = pd.DataFrame([
             ("Leicester City", trace["home_avg_scored_last5"], trace["home_avg_conceded_last5"]),
@@ -106,8 +108,8 @@ def champions_tab(data):
     champions = clubs.loc[clubs["champion"]]
     st.header("How the champions ranked")
     st.write(
-        "Group each club’s matches by season to sum goals and points. Standings use points, goal difference, "
-        "then goals scored. Equal goal totals share the best tied rank."
+        "We grouped each club’s matches by season to calculate its goals and points. We ordered the standings "
+        "by points, then goal difference, then goals scored. Clubs with equal goal totals share the same rank."
     )
     season = st.selectbox("Season in the rank plot", ["All seasons", *clubs["season"].unique()], key="champion_season")
     shown = clubs if season == "All seasons" else clubs.loc[clubs["season"].eq(season)]
@@ -256,8 +258,8 @@ def predictions_tab(data):
 def ai_tab(data):
     st.header("AI review and conclusions")
     st.write(
-        f"Ask Qwen about the computed results. Streamlit sends the question and a summary of the verified "
-        f"evidence through LangChain to the local Ollama model {MODEL_NAME}."
+        f"Qwen can answer questions about the report. The app passes each question and a summary of the "
+        f"results through LangChain to the local Ollama model {MODEL_NAME}."
     )
     with st.form("ask_report"):
         question = st.text_area(
@@ -277,7 +279,7 @@ def ai_tab(data):
             st.warning("Enter a question about the report.")
     if answer := st.session_state.get("report_ai_answer"):
         st.markdown(answer)
-        st.caption("Check AI interpretations against the tables and notebook results.")
+        st.caption("The report tables and notebooks contain the results behind this answer.")
 
     st.subheader("Reviewed AI examples")
     st.write("These prompts reviewed decisions already documented in the analysis notebooks.")

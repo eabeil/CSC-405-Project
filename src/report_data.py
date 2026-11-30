@@ -10,6 +10,7 @@ TITLE = "What Wins in the Premier League?"
 OUTCOME_NAMES = {"H": "Home win", "D": "Draw", "A": "Away win"}
 DATA_SOURCE_URL = "https://www.football-data.co.uk/englandm.php"
 CHAMPIONS_SOURCE_URL = "https://www.premierleague.com/en/premier-league-explained"
+REPOSITORY_URL = "https://github.com/eabeil/CSC-405-Project"
 
 
 #fixture counts for both clubs. Flip the score around for the away club.
@@ -124,8 +125,8 @@ def _trace_fixture(fixtures: pd.DataFrame, features: pd.DataFrame, club_matches:
 def load_report_data() -> dict:
     # Read prepared fixtures and model results and calculate report summaries.
     processed = ROOT / "Data" / "processed"
-    fixtures = pd.read_csv(processed / "fixtures.csv", parse_dates=["match_date"])
-    features = pd.read_csv(processed / "pre_match_features.csv", parse_dates=["match_date"])
+    fixtures = pd.read_csv(processed / "fixtures.csv", parse_dates=["match_date"], date_format="%Y-%m-%d")
+    features = pd.read_csv(processed / "pre_match_features.csv", parse_dates=["match_date"], date_format="%Y-%m-%d")
     models = json.loads((processed / "model_results.json").read_text(encoding="utf-8"))
     club_matches = _club_match_rows(fixtures)
     club_seasons = _season_profiles(club_matches)
